@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+*{
+    box-sizing: border-box;
+}
+body, html, #root, .auth-container{
+    height: 100%;
+        /* background: #80808036; */
+}
+body{
+        background: #80808036;
+}
+.auth-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.welcome-container{
+    height: 100%;
+}
+.todo-form{
+    max-width: 600px;
+    margin: 0 auto
+}
+.form-submit{
+        background-color: blueviolet;
+    color: #fff;
+    font-weight: 500;
+    padding: 5px;
+    border-radius: 50px;
+}
+
+.todo-card {
+    border: 1px solid;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    flex: 1;
+}
+.todo-content {
+    flex: auto;
+}
+.todo-list{
+display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+.todo-actions {
+    display: flex;
+    justify-content: space-between;
+}
+
+button{
+    cursor: pointer;
+}
+.todo-list-section{
+    padding: 2rem;
+}
