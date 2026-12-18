@@ -8,5 +8,3 @@ class Settings(BaseSettings):
     EXP_TIME: int
     
 settings = Settings()
-
-print(settings.DB_CONNECTION)
