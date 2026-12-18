@@ -12,7 +12,7 @@ app.include_router(todos_routes)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", "https://todo-frontend-32pf.onrender.com"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
