@@ -1,5 +1,5 @@
 import React from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { loginUser } from '../../services/api'
 import { SignInSchema } from '../../schema/AuthSchema'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -65,6 +65,12 @@ const SignIn = () => {
                                 {isSubmitting ? "Sign in ...." : "Sign in"}
                             </button>
 
+                        </div>
+                        <div>
+                            <p>
+                                Already have an account?{" "}
+                                <Link to="/signup">Sign Up</Link>
+                            </p>
                         </div>
                     </form >
                 </div >
