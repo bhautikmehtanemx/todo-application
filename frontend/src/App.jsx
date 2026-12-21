@@ -8,6 +8,7 @@ import {
 import SignUp from './pages/SignUp'
 import SignIn from './pages/SignIn';
 import WelCome from './pages/WelCome';
+import { ToastProvider } from './context/ToastContext';
 
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("token");
@@ -22,7 +23,7 @@ function ProtectedRoute({ children }) {
 function App() {
 
   return (
-    <>
+    <ToastProvider>
       <BrowserRouter>
         <Routes>
           <Route
@@ -44,7 +45,7 @@ function App() {
           />
         </Routes>
       </BrowserRouter>
-    </>
+    </ToastProvider>
   )
 }
 
