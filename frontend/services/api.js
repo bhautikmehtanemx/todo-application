@@ -50,8 +50,11 @@ export const createTodo = async (todoData) => {
     return response.data;
 };
 
-export const getTodo = async () => {
-    const response = await api.get("/todos/all");
+// GET /todos/all?page=1&limit=10&status=all|open|done
+export const getTodo = async ({ page = 1, limit = 10, status = "all" } = {}) => {
+    const response = await api.get("/todos/all", {
+        params: { page, limit, status },
+    });
     return response.data;
 };
 

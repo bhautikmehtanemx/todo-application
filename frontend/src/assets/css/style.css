@@ -19,6 +19,9 @@ body{
 button{
     cursor: pointer;
 }
+input[type="checkbox"]{
+    cursor: pointer;
+}
 
 /* Toast auto-dismiss progress bar */
 @keyframes toast-progress{

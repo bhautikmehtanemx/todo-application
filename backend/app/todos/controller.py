@@ -33,14 +33,40 @@ def create_todo(body: TodosSchema, db: Session, user: UserModel):
         db.rollback()
         raise
 
-def get_todo(db: Session, user: UserModel):
-    # todo = db.query(TodosModel).all()
-    todo = (
-        db.query(TodosModel)
-        .filter(TodosModel.user_id == user.id)
+def get_todo(db: Session, user: UserModel, page: int = 1, limit: int = 10, status_filter: str = "all"):
+    base_query = db.query(TodosModel).filter(TodosModel.user_id == user.id)
+
+    done_count = base_query.filter(TodosModel.is_completed.is_(True)).count()
+    total_count = base_query.count()
+    counts = {
+        "total": total_count,
+        "open": total_count - done_count,
+        "done": done_count,
+    }
+
+    query = base_query
+    if status_filter == "open":
+        query = query.filter(TodosModel.is_completed.is_(False))
+    elif status_filter == "done":
+        query = query.filter(TodosModel.is_completed.is_(True))
+
+    total = query.count()
+    total_pages = (total + limit - 1) // limit if total else 0
+    items = (
+        query.order_by(TodosModel.id.desc())
+        .offset((page - 1) * limit)
+        .limit(limit)
         .all()
     )
-    return todo
+
+    return {
+        "items": items,
+        "total": total,
+        "page": page,
+        "limit": limit,
+        "total_pages": total_pages,
+        "counts": counts,
+    }
 
 def get_one_todo(todo_id: int, db: Session, user: UserModel):
     one_todo = db.query(TodosModel).filter(
