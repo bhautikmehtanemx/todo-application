@@ -249,32 +249,32 @@ const WelCome = () => {
     return (
         <div className="min-h-screen bg-[#f4f6fb] text-slate-800">
             <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
-                <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-                    <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/25">
+                <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
+                    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-lg shadow-indigo-600/25 sm:h-10 sm:w-10 sm:rounded-xl">
                             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 11l3 3L22 4" />
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
                             </svg>
                         </div>
-                        <div>
-                            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">Workspace</p>
-                            <h1 className="text-lg font-semibold leading-tight text-slate-900">Todo Dashboard</h1>
+                        <div className="min-w-0">
+                            <p className="hidden text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600 min-[400px]:block">Workspace</p>
+                            <h1 className="truncate text-base font-semibold leading-tight text-slate-900 sm:text-lg">Todo Dashboard</h1>
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-3">
-                        <div className="hidden text-right sm:block">
-                            <p className="text-sm font-semibold text-slate-900">{username || "User"}</p>
+                    <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+                        <div className="hidden max-w-40 text-right sm:block">
+                            <p className="truncate text-sm font-semibold text-slate-900">{username || "User"}</p>
                             <p className="text-xs text-slate-500">Signed in</p>
                         </div>
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white">
+                        <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white min-[400px]:flex">
                             {initials}
                         </div>
                         <button
                             type="button"
                             onClick={handleLogout}
-                            className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50"
+                            className="whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-2 text-[13px] font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 sm:px-4 sm:text-sm"
                         >
                             Logout
                         </button>
@@ -282,12 +282,12 @@ const WelCome = () => {
                 </div>
             </header>
 
-            <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-                <section className="mb-8 overflow-hidden rounded-3xl bg-slate-950 text-white shadow-xl shadow-slate-900/10">
-                    <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.4fr_0.8fr] lg:items-end">
-                        <div>
+            <main className="mx-auto w-full max-w-6xl px-3 py-5 sm:px-6 sm:py-8">
+                <section className="mb-6 overflow-hidden rounded-2xl bg-slate-950 text-white shadow-xl shadow-slate-900/10 sm:mb-8 sm:rounded-3xl">
+                    <div className="grid gap-4 p-5 sm:gap-6 sm:p-8 lg:grid-cols-[1.4fr_0.8fr] lg:items-end">
+                        <div className="min-w-0">
                             <p className="text-sm text-indigo-200">Good to see you back</p>
-                            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+                            <h2 className="mt-2 break-words text-2xl font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-4xl">
                                 Welcome, {username || "there"}
                             </h2>
                             <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">
@@ -309,23 +309,23 @@ const WelCome = () => {
                     </div>
                 </section>
 
-                <section className="mb-8 grid gap-4 sm:grid-cols-3">
+                <section className="mb-6 grid grid-cols-3 gap-2.5 sm:mb-8 sm:gap-4">
                     {[
                         { label: "Total", value: stats.total, hint: "Everything on your list" },
                         { label: "Open", value: pendingTodos, hint: "Still waiting on you" },
                         { label: "Done", value: completedTodos, hint: "Finished tasks" },
                     ].map((stat) => (
-                        <article key={stat.label} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
-                            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">{stat.label}</p>
-                            <p className="mt-3 text-3xl font-semibold text-slate-900">{stat.value}</p>
-                            <p className="mt-1 text-sm text-slate-500">{stat.hint}</p>
+                        <article key={stat.label} className="min-w-0 rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-sm sm:rounded-2xl sm:p-5">
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400 sm:text-xs">{stat.label}</p>
+                            <p className="mt-1.5 text-2xl font-semibold text-slate-900 sm:mt-3 sm:text-3xl">{stat.value}</p>
+                            <p className="mt-1 hidden text-sm text-slate-500 sm:block">{stat.hint}</p>
                         </article>
                     ))}
                 </section>
 
-                <section className="grid items-start gap-6 lg:grid-cols-[minmax(0,22rem)_1fr]">
+                <section className="grid items-start gap-4 sm:gap-6 lg:grid-cols-[minmax(0,22rem)_1fr]">
                     <form
-                        className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm"
+                        className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-6"
                         onSubmit={handleSubmit(onFormSubmit)}
                     >
                         <div className="mb-5">
@@ -344,7 +344,7 @@ const WelCome = () => {
                                 </label>
                                 <input
                                     id="todo-title"
-                                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:px-4 sm:py-3 sm:text-sm"
                                     type="text"
                                     placeholder="What needs to get done?"
                                     {...register("title")}
@@ -360,7 +360,7 @@ const WelCome = () => {
                                 </label>
                                 <textarea
                                     id="todo-description"
-                                    className="min-h-28 w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                                    className="min-h-24 w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:min-h-28 sm:px-4 sm:py-3 sm:text-sm"
                                     placeholder="Add a few details..."
                                     {...register("description")}
                                 />
@@ -399,13 +399,13 @@ const WelCome = () => {
                         </div>
                     </form>
 
-                    <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+                    <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-6">
                         <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">Board</p>
                                 <h2 className="mt-1 text-xl font-semibold text-slate-900">Your todos</h2>
                             </div>
-                            <div className="inline-flex rounded-full bg-slate-100 p-1" role="tablist" aria-label="Filter todos">
+                            <div className="flex w-full rounded-full bg-slate-100 p-1 sm:w-auto sm:shrink-0" role="tablist" aria-label="Filter todos">
                                 {[
                                     { id: "all", label: "All", count: stats.total },
                                     { id: "open", label: "Open", count: stats.open },
@@ -417,15 +417,15 @@ const WelCome = () => {
                                         role="tab"
                                         aria-selected={filter === item.id}
                                         onClick={() => handleFilterChange(item.id)}
-                                        className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition ${filter === item.id
-                                                ? "bg-white text-slate-900 shadow-sm"
-                                                : "text-slate-500 hover:text-slate-800"
+                                        className={`flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-[13px] font-medium transition sm:min-h-0 sm:flex-none sm:px-4 sm:text-sm ${filter === item.id
+                                            ? "bg-white text-slate-900 shadow-sm"
+                                            : "text-slate-500 hover:text-slate-800"
                                             }`}
                                     >
                                         {item.label}
                                         <span className={`rounded-full px-1.5 py-px text-[11px] font-semibold leading-4 ${filter === item.id
-                                                ? "bg-indigo-100 text-indigo-700"
-                                                : "bg-slate-200/70 text-slate-500"
+                                            ? "bg-indigo-100 text-indigo-700"
+                                            : "bg-slate-200/70 text-slate-500"
                                             }`}>
                                             {item.count}
                                         </span>
@@ -441,30 +441,30 @@ const WelCome = () => {
                                 ))}
                             </div>
                         ) : stats.total === 0 ? (
-                            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-6 py-12 text-center">
+                            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center sm:px-6 sm:py-12">
                                 <p className="text-base font-semibold text-slate-800">No todos yet</p>
                                 <p className="mt-1 text-sm text-slate-500">Add your first todo from the form.</p>
                             </div>
                         ) : todos.length === 0 ? (
-                            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-6 py-12 text-center">
+                            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center sm:px-6 sm:py-12">
                                 <p className="text-base font-semibold text-slate-800">Nothing in this view</p>
                                 <p className="mt-1 text-sm text-slate-500">Try another filter to see the rest of your list.</p>
                             </div>
                         ) : (
                             <>
-                            <div className="grid gap-4">
+                                <div className="grid gap-4">
                                 {todos.map((todo) => (
                                     <article
                                         key={todo.id}
-                                        className={`rounded-2xl border p-4 transition ${todo.is_completed
+                                        className={`min-w-0 rounded-2xl border p-3.5 transition sm:p-4 ${todo.is_completed
                                                 ? "border-emerald-100 bg-emerald-50/40"
                                                 : "border-slate-200 bg-slate-50/70"
                                             }`}
                                     >
-                                        <div className="flex items-center gap-3">
+                                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 sm:flex-nowrap sm:gap-3">
                                         <input
                                             type="checkbox"
-                                            className="h-4 w-4 shrink-0 rounded border-slate-300 accent-indigo-600"
+                                            className="h-5 w-5 shrink-0 rounded border-slate-300 accent-indigo-600 sm:h-4 sm:w-4"
                                             checked={todo.is_completed}
                                             onChange={() => handleToggleComplete(todo)}
                                             aria-label={todo.is_completed ? "Mark as open" : "Mark as completed"}
@@ -484,18 +484,18 @@ const WelCome = () => {
                                             </span>
                                         </div>
 
-                                        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+                                        <div className="flex w-full shrink-0 items-center gap-1.5 pl-8 sm:w-auto sm:gap-2 sm:pl-0">
                                             <button
                                                 type="button"
                                                 onClick={() => handleEdit(todo)}
-                                                className="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-white hover:text-indigo-600 sm:px-3"
+                                                className="min-h-9 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-white hover:text-indigo-600 sm:min-h-0 sm:border-0 sm:bg-transparent sm:px-3"
                                             >
                                                 Edit
                                             </button>
                                             <button
                                                 type="button"
                                                 onClick={() => setTodoToDelete(todo)}
-                                                className="rounded-lg px-2 py-1.5 text-sm font-medium text-rose-600 transition hover:bg-rose-50 sm:px-3"
+                                                className="min-h-9 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-rose-600 transition hover:bg-rose-50 sm:min-h-0 sm:border-0 sm:bg-transparent sm:px-3"
                                             >
                                                 Delete
                                             </button>
@@ -503,7 +503,7 @@ const WelCome = () => {
                                         </div>
 
                                         {todo.description && (
-                                            <p className="mt-2 pl-7 text-sm leading-6 text-slate-500">
+                                            <p className="mt-2 break-words pl-8 text-sm leading-6 text-slate-500 [overflow-wrap:anywhere] sm:pl-7">
                                                 {todo.description}
                                             </p>
                                         )}
@@ -514,7 +514,7 @@ const WelCome = () => {
                             {totalPages > 1 && (
                                 <nav
                                     aria-label="Todo pages"
-                                    className="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between"
+                                    className="mt-6 flex flex-col items-center gap-3 border-t border-slate-100 pt-4 text-center sm:flex-row sm:justify-between sm:text-left"
                                 >
                                     <p className="text-xs text-slate-500">
                                         Showing{" "}
@@ -526,13 +526,13 @@ const WelCome = () => {
                                         todos
                                     </p>
 
-                                    <div className="flex items-center gap-1">
+                                    <div className="flex max-w-full flex-wrap items-center justify-center gap-1 sm:flex-nowrap sm:justify-end">
                                         <button
                                             type="button"
                                             aria-label="Previous page"
                                             disabled={page <= 1 || loading}
                                             onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-                                            className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                                            className="min-h-9 shrink-0 rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3"
                                         >
                                             Prev
                                         </button>
@@ -550,7 +550,7 @@ const WelCome = () => {
                                                     aria-current={pageNumber === page ? "page" : undefined}
                                                     disabled={loading}
                                                     onClick={() => setPage(pageNumber)}
-                                                    className={`min-w-9 rounded-lg px-2 py-1.5 text-sm font-medium transition ${pageNumber === page
+                                                    className={`min-h-9 min-w-9 shrink-0 rounded-lg px-2 py-1.5 text-sm font-medium transition ${pageNumber === page
                                                             ? "bg-indigo-600 text-white shadow-sm"
                                                             : "border border-slate-200 text-slate-600 hover:bg-slate-50"
                                                         } disabled:cursor-not-allowed disabled:opacity-40`}
@@ -565,7 +565,7 @@ const WelCome = () => {
                                             aria-label="Next page"
                                             disabled={page >= totalPages || loading}
                                             onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
-                                            className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                                            className="min-h-9 shrink-0 rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3"
                                         >
                                             Next
                                         </button>
